@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>valen te amo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    h1 {
+      color: #800020;
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 1px 1px 0 #fff1, 2px 2px 0 #80002044;
+      z-index: 2;
+      position: relative;
+    }
+    #respuesta {
+      padding: 0.5rem 1rem;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: 2px solid #800020;
+      outline: none;
+      margin-right: 0.5rem;
+      background: #111;
+      color: #800020;
+      z-index: 2;
+      position: relative;
+    }
+    button {
+      padding: 0.5rem 1.5rem;
+      font-size: 1.2rem;
+      background: #800020;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+      z-index: 2;
+      position: relative;
+    }
+    button:hover {
+      background: #4d0013;
+    }
+    #resultado {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      color: #800020;
+      min-height: 2em;
+      text-align: center;
+      max-width: 400px;
+      z-index: 2;
+      position: relative;
+    }
+    /* Corazones flotando */
+    #corazones {
+      pointer-events: none;
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10;
+      overflow: hidden;
+      display: none;
+    }
+    .corazon {
+      position: absolute;
+      font-size: 2rem;
+      color: #e63946;
+      opacity: 0.85;
+      animation: flotar 3s linear forwards;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 8px #e63946);
+      user-select: none;
+    }
+    @keyframes flotar {
+      0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.3) rotate(15deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>me amas? (solo la verdad)</h1>
+  <div>
+    <input id="respuesta" type="text" placeholder="sí / no">
+    <button onclick="responder()">Responder</button>
+  </div>
+  <div id="corazones"></div>
+  <p id="resultado"></p>
+
+  <script>
+    function lanzarCorazones() {
+      const corazonesDiv = document.getElementById('corazones');
+      corazonesDiv.innerHTML = '';
+      corazonesDiv.style.display = 'block';
+      const cantidad = 30;
+      for (let i = 0; i < cantidad; i++) {
+        const corazon = document.createElement('span');
+        corazon.className = 'corazon';
+        corazon.innerHTML = '❤';
+        // Posición y tamaño aleatorios
+        corazon.style.left = (Math.random() * 96) + 'vw';
+        corazon.style.bottom = (Math.random() * 10) + 'vh';
+        corazon.style.fontSize = (2 + Math.random() * 2) + 'rem';
+        corazon.style.opacity = 0.75 + Math.random() * 0.25;
+        corazon.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+        corazonesDiv.appendChild(corazon);
+      }
+      setTimeout(() => {
+        corazonesDiv.style.display = 'none';
+        corazonesDiv.innerHTML = '';
+      }, 3500);
+    }
+
+    function responder() {
+      let r = document.getElementById("respuesta").value.trim().toLowerCase();
+      let resultado = document.getElementById("resultado");
+      let corazones = document.getElementById("corazones");
+      resultado.style.color = '#800020';
+      corazones.style.display = 'none';
+      corazones.innerHTML = '';
+      if (r === "sí" || r === "si") {
+        resultado.innerHTML = "AWWW, yo te amo con todo mi corazón, sos lo más lindo, mi hermoso <3";
+        lanzarCorazones();
+      } else if (r === "no") {
+        resultado.innerHTML = "Qué triste que no me ames, pensé que éramos almas gemelas, CHAU >:C !!!";
+        resultado.style.color = '#ff0033';
+      } else {
+        resultado.innerHTML = "Solo podés escribir 'sí' o 'no' miamorcito 💌";
+      }
+    }
+  </script>
+</body>
+</html>
